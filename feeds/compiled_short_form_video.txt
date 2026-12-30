@@ -1,5 +1,5 @@
 # CoreVeto / CoreDPC Compiled Feed: compiled_short_form_video.txt
-# Generated: 2026-12-30T17:35:07Z
+# Generated: 2026-12-30T22:11:15Z
 # License: Apache-2.0
 # Attribution: BlockerLab compiled short-form video domains
 # Entries: 17

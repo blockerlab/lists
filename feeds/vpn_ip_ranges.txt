@@ -1,5 +1,5 @@
 # CoreVeto / CoreDPC Compiled Feed: vpn_ip_ranges.txt
-# Generated: 2026-12-30T17:35:07Z
+# Generated: 2026-12-30T22:11:15Z
 # License: CC0-1.0
 # Attribution: X4BNet lists_vpn (https://github.com/X4BNet/lists_vpn)
 # Entries: 12151

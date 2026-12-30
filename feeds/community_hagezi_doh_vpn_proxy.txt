@@ -1,5 +1,5 @@
 # CoreVeto / CoreDPC Compiled Feed: community_hagezi_doh_vpn_proxy.txt
-# Generated: 2026-12-30T17:35:07Z
+# Generated: 2026-12-30T22:11:15Z
 # License: GPL-3.0 / CC-BY-SA-4.0
 # Attribution: HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists), UT1 proxy (CC BY-SA 4.0) & CoreDPC
 # Entries: 18702
