@@ -1,0 +1,49 @@
+# Copy this file to `.github/workflows/daily-lists.yml` in `github.com/blockerlab/lists`.
+# Uses free GitHub Actions compute (zero GitLab CI minutes).
+name: Daily Blocklist Aggregation
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run aggregator unit tests
+        run: python3 -m unittest discover -s . -p "test_aggregate_lists.py" -v
+
+      - name: Aggregate open-source feeds and verify sanity gates
+        run: python3 aggregate_lists.py --output-dir .
+
+      - name: Commit updated feeds and manifest
+        run: |
+          if git status --porcelain feeds/ | grep -q .; then
+            git config user.name "blockerlab-lists-bot"
+            git config user.email "bot@blockerlab.invalid"
+            git add feeds/
+            git commit -m "Update compiled blocklists ($(date -u +%Y-%m-%d))"
+            git push origin HEAD:main
+          else
+            echo "No feed changes detected."
+          fi
+
+      - name: Optional push mirror to GitLab (CI disabled on GitLab)
+        if: env.GITLAB_MIRROR_TOKEN != ''
+        env:
+          GITLAB_MIRROR_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+        run: |
+          git push --force "https://oauth2:${GITLAB_MIRROR_TOKEN}@gitlab.com/blockerlab/lists.git" HEAD:main

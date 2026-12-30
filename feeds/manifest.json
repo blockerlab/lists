@@ -1,0 +1,76 @@
+{
+  "feeds": {
+    "community_hagezi_doh_vpn_proxy.txt": {
+      "license": "GPL-3.0 / CC-BY-SA-4.0",
+      "lineCount": 18702,
+      "sha256": "33b36a77ad9f63a12f592e39bb75dbcb81b440bc31963bbee05e6fa0c0bb4033"
+    },
+    "community_hagezi_gambling.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 114569,
+      "sha256": "043829cd4f651d899287b65ba5e160f1e65dc047d0e72f4247368a704038d8c6"
+    },
+    "community_hagezi_multi_pro.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 242279,
+      "sha256": "641632eb07f12ef3e13a495907ab21c3e3f501ce0c86035aa749716b1f1c3677"
+    },
+    "community_hagezi_threat_intel.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 258124,
+      "sha256": "4cfe20d07d477d4d8901d10aaa3fb9a89601d626f4080e37cb82c5c4791f3d60"
+    },
+    "community_oisd_big.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 220482,
+      "sha256": "a350402909e513be2dfe41cf317323509ed003295f23bc3de9e2def6630ff007"
+    },
+    "compiled_ai_image_companion.txt": {
+      "license": "Apache-2.0",
+      "lineCount": 72,
+      "sha256": "a3cc6fb60eb341c7978952773080f73f6731ed788f20c5451c051ea94150252e"
+    },
+    "compiled_short_form_video.txt": {
+      "license": "Apache-2.0",
+      "lineCount": 17,
+      "sha256": "5e3990ab3e553e364ab9c24b6c352631caee7e55fa693a18c3901fa25e30f346"
+    },
+    "compiled_unapproved_search.txt": {
+      "license": "Apache-2.0",
+      "lineCount": 708,
+      "sha256": "9540e4719e9d917f27904f72be74289ac2bbc86f01f785593a0fc946c4df77a2"
+    },
+    "compiled_ut1_adult.txt": {
+      "license": "GPL-3.0 / MIT",
+      "lineCount": 333613,
+      "sha256": "0f0411efcbedde46912149dff6bc82b61f78bef22039af88fab13888d4acd089"
+    },
+    "compiled_ut1_social.txt": {
+      "license": "CC-BY-SA-4.0",
+      "lineCount": 715,
+      "sha256": "69694879ef9b2b82c6574b04b844eb3ff37bb24cae32727d41ba839b11a71320"
+    },
+    "compiled_ut1_streaming.txt": {
+      "license": "CC-BY-SA-4.0",
+      "lineCount": 3620,
+      "sha256": "ede62ec924c94216ae87391b2a6bdddc4e020679e4f2accbb5446f2d02eb84ca"
+    },
+    "doh_bypass_ips.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 2084,
+      "sha256": "d9bd91dc45f72624ef750ebafb194d59e56b11a58c44a79ffc3c69736051a094"
+    },
+    "doh_vpn_proxy_bypass_domains.txt": {
+      "license": "GPL-3.0",
+      "lineCount": 15421,
+      "sha256": "31ec3f86083439fec691efde66b12b6accad80c73273dde4cc988c374cf9b006"
+    },
+    "vpn_ip_ranges.txt": {
+      "license": "CC0-1.0",
+      "lineCount": 12151,
+      "sha256": "bb4efb3673d11ea557aa438774504e269f9cb6505f6477ba825836532dddec5d"
+    }
+  },
+  "generatedAt": "2026-12-30T17:35:07Z",
+  "schemaVersion": 1
+}

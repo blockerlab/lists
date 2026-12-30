@@ -1,0 +1,22 @@
+# CoreVeto / CoreDPC Compiled Feed: compiled_short_form_video.txt
+# Generated: 2026-12-30T17:35:07Z
+# License: Apache-2.0
+# Attribution: BlockerLab compiled short-form video domains
+# Entries: 17
+bigo.tv
+byteoversea.com
+clapperapp.com
+douyin.com
+ibytedtos.com
+kuaishou.com
+kwai.com
+lemon8-app.com
+likee.video
+muscdn.com
+musical.ly
+snackvideo.com
+tiktok.com
+tiktokcdn-us.com
+tiktokcdn.com
+tiktokv.com
+triller.co
