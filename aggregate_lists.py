@@ -118,6 +118,20 @@ class FeedSource:
     format: str = "text"  # "text" or "ut1_tar_domains"
     tar_member_suffix: Optional[str] = None
     optional: bool = False
+    fallback_urls: Tuple[str, ...] = ()
+
+
+def _hagezi_source(key: str, subpath: str, optional: bool = False) -> FeedSource:
+    return FeedSource(
+        key=key,
+        url=f"https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/{subpath}",
+        fallback_urls=(
+            f"https://codeberg.org/hagezi/mirror2/raw/branch/main/dns-blocklists/{subpath}",
+            f"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/{subpath}",
+            f"https://raw.githubusercontent.com/hagezi/dns-blocklists/main/{subpath}",
+        ),
+        optional=optional,
+    )
 
 
 @dataclass(frozen=True)
@@ -142,7 +156,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         attribution="HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists)",
         min_lines=50_000,
         sources=(
-            FeedSource("hagezi_pro", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt"),
+            _hagezi_source("hagezi_pro", "wildcard/pro-onlydomains.txt"),
         ),
     ),
     FeedSpec(
@@ -152,7 +166,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         attribution="HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists)",
         min_lines=10_000,
         sources=(
-            FeedSource("hagezi_gambling", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/gambling.medium-onlydomains.txt"),
+            _hagezi_source("hagezi_gambling", "wildcard/gambling.medium-onlydomains.txt"),
         ),
     ),
     FeedSpec(
@@ -162,7 +176,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         attribution="HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists)",
         min_lines=10_000,
         sources=(
-            FeedSource("hagezi_tif", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt"),
+            _hagezi_source("hagezi_tif", "wildcard/tif.medium-onlydomains.txt"),
         ),
     ),
     FeedSpec(
@@ -172,8 +186,8 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         attribution="HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists), UT1 proxy (CC BY-SA 4.0) & CoreDPC",
         min_lines=500,
         sources=(
-            FeedSource("hagezi_doh_vpn_proxy", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt"),
-            FeedSource("ut1_proxy", "https://dsi.ut-capitole.fr/blacklists/download/proxy.tar.gz", format="ut1_tar_domains", tar_member_suffix="proxy/domains", optional=True),
+            _hagezi_source("hagezi_doh_vpn_proxy", "wildcard/doh-vpn-proxy-bypass-onlydomains.txt"),
+            FeedSource("ut1_proxy", "https://dsi.ut-capitole.fr/blacklists/download/proxy.tar.gz", format="ut1_tar_domains", tar_member_suffix="redirector/domains", optional=True),
             FeedSource("coredpc_proxy", "https://raw.githubusercontent.com/blockerlab/coredpc/main/lists/proxy_domains.txt", optional=True),
         ),
     ),
@@ -195,7 +209,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         min_lines=100,
         max_entries=20_000,
         sources=(
-            FeedSource("hagezi_doh_ips", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/ips/doh.txt"),
+            _hagezi_source("hagezi_doh_ips", "ips/doh.txt"),
         ),
     ),
     FeedSpec(
@@ -206,7 +220,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         min_lines=500,
         max_entries=50_000,
         sources=(
-            FeedSource("hagezi_doh_vpn_proxy", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt"),
+            _hagezi_source("hagezi_doh_vpn_proxy", "wildcard/doh-vpn-proxy-bypass-onlydomains.txt"),
         ),
     ),
     FeedSpec(
@@ -228,7 +242,7 @@ DEFAULT_FEED_SPECS: Tuple[FeedSpec, ...] = (
         attribution="HaGeZi NSFW (https://github.com/hagezi/dns-blocklists) & StevenBlack/hosts (MIT)",
         min_lines=10_000,
         sources=(
-            FeedSource("hagezi_nsfw", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt"),
+            _hagezi_source("hagezi_nsfw", "wildcard/nsfw-onlydomains.txt"),
             FeedSource("stevenblack_porn", "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts", optional=True),
         ),
     ),
@@ -418,12 +432,18 @@ def fetch_source_text(source: FeedSource, input_dir: Optional[Path] = None, time
                 return raw.decode("utf-8", errors="ignore")
         raise FileNotFoundError(f"Offline fixture not found for source '{source.key}' in {input_dir}")
 
-    req = urllib.request.Request(source.url, headers={"User-Agent": "BlockerLab-Lists-Aggregator/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
-    if source.format == "ut1_tar_domains":
-        return extract_ut1_tar_domains(raw, source.tar_member_suffix or "domains")
-    return raw.decode("utf-8", errors="ignore")
+    errors: List[str] = []
+    for candidate_url in (source.url, *source.fallback_urls):
+        try:
+            req = urllib.request.Request(candidate_url, headers={"User-Agent": "BlockerLab-Lists-Aggregator/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+            if source.format == "ut1_tar_domains":
+                return extract_ut1_tar_domains(raw, source.tar_member_suffix or "domains")
+            return raw.decode("utf-8", errors="ignore")
+        except Exception as exc:  # noqa: BLE001 - try fallback mirrors before failing
+            errors.append(f"{candidate_url}: {exc}")
+    raise RuntimeError(f"All URLs failed for source '{source.key}': " + "; ".join(errors))
 
 
 def extract_ut1_tar_domains(raw_bytes: bytes, member_suffix: str) -> str:

@@ -141,6 +141,50 @@ class AggregateListsTests(unittest.TestCase):
             self.assertIn("bad.example.com", text)
             self.assertNotIn("sub.bad.example.com", text)
 
+    def test_fetch_source_falls_back_to_mirrors_and_hagezi_specs_have_fallbacks(self) -> None:
+        from unittest import mock
+        import urllib.error
+
+        hagezi_sources = [
+            src
+            for spec in agg.DEFAULT_FEED_SPECS
+            for src in spec.sources
+            if src.key.startswith("hagezi_")
+        ]
+        self.assertGreaterEqual(len(hagezi_sources), 7)
+        for src in hagezi_sources:
+            self.assertGreaterEqual(len(src.fallback_urls), 2, f"{src.key} missing mirror fallbacks")
+
+        class _FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return b"example.org\n"
+
+        attempted = []
+
+        def fake_urlopen(req, timeout=30):
+            url = req.full_url if hasattr(req, "full_url") else req
+            attempted.append(url)
+            if "primary.invalid" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return _FakeResp()
+
+        src = agg.FeedSource(
+            key="test_fb",
+            url="https://primary.invalid/list.txt",
+            fallback_urls=("https://mirror.invalid/list.txt",),
+        )
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            text = agg.fetch_source_text(src)
+        self.assertEqual(text, "example.org\n")
+        self.assertEqual(attempted, ["https://primary.invalid/list.txt", "https://mirror.invalid/list.txt"])
+
+        with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("down")):
+            with self.assertRaises(RuntimeError) as ctx:
+                agg.fetch_source_text(src)
+        self.assertIn("primary.invalid", str(ctx.exception))
+        self.assertIn("mirror.invalid", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()
