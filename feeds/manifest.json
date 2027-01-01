@@ -2,75 +2,75 @@
   "feeds": {
     "community_hagezi_doh_vpn_proxy.txt": {
       "license": "GPL-3.0 / CC-BY-SA-4.0",
-      "lineCount": 18702,
-      "sha256": "c63988f6b8a376da773740df52e4d985f84d47f4b94ac53dbeec0baf3134c698"
+      "lineCount": 126488,
+      "sha256": "e7b61ab77f5a28f147076febe35c0ca92a7c11c71b565637fdd7a5563944f2fa"
     },
     "community_hagezi_gambling.txt": {
       "license": "GPL-3.0",
-      "lineCount": 114569,
-      "sha256": "f72655506849344851ce831cc5d626f3d36facc0c5360f4d0f4bc0e450d5e34d"
+      "lineCount": 115270,
+      "sha256": "fa379462b901935a4fa894995b36940b73e6c0964b32639a6043d2f54c619afc"
     },
     "community_hagezi_multi_pro.txt": {
       "license": "GPL-3.0",
-      "lineCount": 242279,
-      "sha256": "b9839ec8ddee1a10a0392dc9de38c90288b329e441f242e7a792a76dacba502f"
+      "lineCount": 242633,
+      "sha256": "be2f78888a14dce9e896b6337f815178ddadff3f50c3e32b8ac8e7d57770a8af"
     },
     "community_hagezi_threat_intel.txt": {
       "license": "GPL-3.0",
-      "lineCount": 258124,
-      "sha256": "295c3dbb357c1791d9c8d934e6d3aaaea4649c7d83fe03bbb9b0d3243afc5602"
+      "lineCount": 260036,
+      "sha256": "27b6605fb167ec356edd4ea67d0f35f139a06cb56d6d572345d40e42b47cc5dd"
     },
     "community_oisd_big.txt": {
       "license": "GPL-3.0",
-      "lineCount": 220411,
-      "sha256": "978f9458d6e965a19a1ff69894902258af78ae2d152b85b340c7715d0a858c3d"
+      "lineCount": 212254,
+      "sha256": "627f775c1fdbad9962814064c399531d016ca450e79a290dd80207f0e5b4cb46"
     },
     "compiled_ai_image_companion.txt": {
       "license": "Apache-2.0",
       "lineCount": 72,
-      "sha256": "ff22d901955ba6d814996ff747f71f6fbc922da176893658b96f8ff56fd7148f"
+      "sha256": "2a87aaba8dfcacc5fe46424009738e85e38a5c2b75d01d28808974c731927ce2"
     },
     "compiled_short_form_video.txt": {
       "license": "Apache-2.0",
       "lineCount": 17,
-      "sha256": "d74e16ef17ee50c7ab210e448788ab359c1b16a85b358af6d0c15ced3e7fd4b9"
+      "sha256": "87e7e56dc02c89476cb6eae269d652128725b2fe6aaf707f1b5bbd649a760bd3"
     },
     "compiled_unapproved_search.txt": {
       "license": "Apache-2.0",
       "lineCount": 708,
-      "sha256": "1889ee982d362c1d6159386fc5572447688352fb3198960a2f733db88da533df"
+      "sha256": "c7a90b92b988c4a5e952f47b08698e0990c6da87ae3fe4bb303009aacf194f60"
     },
     "compiled_ut1_adult.txt": {
       "license": "GPL-3.0 / MIT",
-      "lineCount": 333613,
-      "sha256": "83cb9dbd2ada8f22cf216bc207ef8447a9bbb3e237771a9df5695a2e42c60235"
+      "lineCount": 332249,
+      "sha256": "b1c2cfe39e782412202c8e4d9d7390d05a2cf40f782875694ddd183b88beebf0"
     },
     "compiled_ut1_social.txt": {
       "license": "CC-BY-SA-4.0",
       "lineCount": 715,
-      "sha256": "9d0ed7af0b4859d07d9180ea2a8cc58dc03be200f0382a70cfc10460cd06f2ca"
+      "sha256": "37b5b3d79fff929e1c1701a2597744988d76344d4fac38b3f7205da594b7a0aa"
     },
     "compiled_ut1_streaming.txt": {
       "license": "CC-BY-SA-4.0",
       "lineCount": 3620,
-      "sha256": "9882640a01c743fa5a758043d2b247641681bc2aa46ddc31026c5e3818c50390"
+      "sha256": "89c67ddba05b502f72913dc66963c95acb9b695313b636095c27a73c13417fc3"
     },
     "doh_bypass_ips.txt": {
       "license": "GPL-3.0",
-      "lineCount": 2084,
-      "sha256": "e4717cfe5404f8c554ac5cc0fa37898d6e18d2e2856d0d7d81e73337cf21cc82"
+      "lineCount": 2086,
+      "sha256": "5c28d7998af9c37e478df3a5a6b1998154fd5d2206af716e53ecbd31e447d07b"
     },
     "doh_vpn_proxy_bypass_domains.txt": {
       "license": "GPL-3.0",
-      "lineCount": 15421,
-      "sha256": "3187530f6a44f04d72b1ddf8febe8f3a3ac1ec14bd55d54f686a40d62f023c2a"
+      "lineCount": 15425,
+      "sha256": "c9a03f028487019462c43261b924ec9fa8327c171b489116fff4b5316f69f94a"
     },
     "vpn_ip_ranges.txt": {
       "license": "CC0-1.0",
-      "lineCount": 12151,
-      "sha256": "857390e1ddb9ae03fcf00f97bc2a3023749cf0e4cdd4db0f808f121bd73dc3d7"
+      "lineCount": 12150,
+      "sha256": "0d2ce6dbc600e287e36eb0ebc4cc72fc3fd62d48570f103fdc7cf96273a7f1de"
     }
   },
-  "generatedAt": "2026-12-30T22:11:15Z",
+  "generatedAt": "2027-01-01T12:00:26Z",
   "schemaVersion": 1
 }

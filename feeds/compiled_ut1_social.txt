@@ -1,5 +1,5 @@
 # CoreVeto / CoreDPC Compiled Feed: compiled_ut1_social.txt
-# Generated: 2026-12-30T22:11:15Z
+# Generated: 2027-01-01T12:00:26Z
 # License: CC-BY-SA-4.0
 # Attribution: UT1 Université Toulouse Capitole (https://dsi.ut-capitole.fr/blacklists/)
 # Entries: 715
