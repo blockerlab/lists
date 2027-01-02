@@ -1,5 +1,5 @@
 # CoreVeto / CoreDPC Compiled Feed: compiled_unapproved_search.txt
-# Generated: 2027-01-01T12:00:26Z
+# Generated: 2027-01-02T10:59:22Z
 # License: Apache-2.0
 # Attribution: BlockerLab curated seed list & CoreDPC search engines
 # Entries: 708

@@ -1,8 +1,8 @@
 # CoreVeto / CoreDPC Compiled Feed: community_hagezi_doh_vpn_proxy.txt
-# Generated: 2027-01-01T12:00:26Z
+# Generated: 2027-01-02T10:59:22Z
 # License: GPL-3.0 / CC-BY-SA-4.0
 # Attribution: HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists), UT1 proxy (CC BY-SA 4.0) & CoreDPC
-# Entries: 126488
+# Entries: 126489
 0------------0-------------0.0n-line.biz
 0------------0-------------0.0n-line.info
 0------------0-------------0.123erp.net
@@ -2814,7 +2814,6 @@
 5.188.124.13.nip.io
 5.188.124.13.sslip.io
 5.188.124.13.traefik.me
-5.thetravelingtourguide.com
 500000.info
 50084.tk
 500953proxy.tk
@@ -5759,7 +5758,6 @@ adguard.abd.ong
 adguard.acrobyte.org
 adguard.adrianofrongillo.ovh
 adguard.aenth.com
-adguard.ajinga.net
 adguard.almanasports.com
 adguard.altgr.xyz
 adguard.alu.dog
@@ -16310,7 +16308,6 @@ boredatschool.net
 boredatskool.info
 boredatwork.info
 boredgw.tk
-boredomarcade.xyz
 boredomkiller.info
 boredomss.a.ssl.fastly.net
 boredonasndkf.global.ssl.fastly.net
@@ -28482,7 +28479,6 @@ dns.fizz.studio
 dns.flatuslifir.is
 dns.flightspace.net
 dns.floriantinney.de
-dns.flux24.net
 dns.flwagners.com
 dns.flyer.vn
 dns.flymc.cc
@@ -29624,6 +29620,7 @@ doh.xcom.pro
 doh.xfinity.com
 doh.xorlet.ru
 doh.xyz
+doh.yspv.ru
 doh.ywhost.com
 doh.zhongbr.uk
 doh.zknt.org
@@ -31952,6 +31949,7 @@ edcdco.com
 edcollegeproxy.tk
 eddyaugie4ever.info.north-kazakhstan.su.cdn.cloudflare.net
 eddymail.tk
+eddyvpn.com
 edeemmsru.tk
 edeline.info
 edenrivers.tk
@@ -61436,6 +61434,7 @@ listedproxy.cn
 listedproxy.com
 listedproxy.info
 listened.clawed.info
+listening.chinapoem.org
 listeproxy.net
 listfast.info
 listforex3net.tk
@@ -66951,7 +66950,6 @@ mxproxy-surfs.tk
 mxproxy9-surfs.tk
 mxproxysurfs.tk
 mxtime.party
-mxvhiahu.com
 mxvszrpta.com
 mxwljsq.com
 my-3-space.com
@@ -71706,7 +71704,6 @@ nsurancesearch.tk
 nsv4w.com
 ntchosttkgasb6.tk
 ntchosttkgsusa.tk
-ntdll.xyz
 ntelevision.tk
 nternetfortunnel.tk
 nternityproxs.tk
@@ -86631,6 +86628,7 @@ proxyofuture.tk
 proxyoil.co.cc
 proxyoiler.info
 proxyok.com
+proxyoku.com
 proxyol.com
 proxyology.com
 proxyomg.com
@@ -96255,6 +96253,7 @@ sfreeiphider.tk
 sfrproxy.top
 sfsfloan.cn
 sfsfloan.net
+sfsso.cn
 sfsvb.tk
 sftkdanonymotkproxyde.tk
 sfusstkgsafesurfb.tk
@@ -99037,6 +99036,7 @@ soign.com
 sointo.tk
 sokalonline.com
 soke.za.net
+sokemirror.fyi
 soksoka.com
 solar-8proxy.tk
 solar-cellt.tk
@@ -123660,6 +123660,7 @@ xgupp.party
 xgxi.com
 xgz86.webcam
 xh328964.xheberge.net
+xhcvjesjdfhdjs.iocijkwedsf.saahee.cn
 xhide.info
 xhide.us
 xhide.ws
